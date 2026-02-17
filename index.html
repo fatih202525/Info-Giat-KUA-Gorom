@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanya Jawab Ramadhan - Ilmu Fiqih Puasa & Kesehatan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --deep-green: #1B4D3E;
+            --soft-cream: #FDF6E3;
+            --arabesque-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 15 L45 15 L37 22 L40 32 L30 26 L20 32 L23 22 L15 15 L25 15 Z' fill='%23D4AF37' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-cream);
+            background-image: var(--arabesque-pattern);
+            overflow-x: hidden;
+        }
+
+        .arabic-font {
+            font-family: 'Amiri', 'Scheherazade New', serif;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes lanternSwing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes pulse-heart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .floating-icon {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-icon-reverse {
+            animation: floatReverse 7s ease-in-out infinite;
+        }
+
+        .lantern {
+            animation: lanternSwing 4s ease-in-out infinite;
+            transform-origin: top center;
+        }
+
+        .star {
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .pulse-heart {
+            animation: pulse-heart 2s ease-in-out infinite;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(27, 77, 62, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(27, 77, 62, 0.15);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 4px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1B4D3E 0%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+        .accordion-content.active {
+            max-height: 3000px;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .highlight {
+            background-color: rgba(212, 175, 55, 0.3);
+            padding: 0 2px;
+            border-radius: 2px;
+            font-weight: 600;
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #1B4D3E 0%, #2C7A62 100%);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(27, 77, 62, 0.3);
+        }
+
+        .medical-icon {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .badge-category {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-hukum { background-color: #dbeafe; color: #1e40af; }
+        .badge-batal { background-color: #fee2e2; color: #991b1b; }
+        .badge-qadha { background-color: #fef3c7; color: #92400e; }
+        .badge-tarawih { background-color: #d1fae5; color: #065f46; }
+        .badge-kesehatan { background-color: #fce7f3; color: #9d174d; }
+    </style>
+</head>
+<body class="min-h-screen relative">
+
+    <!-- Background Decorative Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="star absolute top-10 left-10 text-yellow-400 text-2xl" style="animation-delay: 0s;">✦</div>
+        <div class="star absolute top-20 right-20 text-yellow-400 text-xl" style="animation-delay: 1s;">✦</div>
+        <div class="star absolute top-40 left-1/4 text-yellow-300 text-lg" style="animation-delay: 2s;">✦</div>
+        <div class="star absolute bottom-40 right-1/3 text-yellow-400 text-2xl" style="animation-delay: 1.5s;">✦</div>
+        <div class="star absolute top-60 right-10 text-yellow-300 text-sm" style="animation-delay: 0.5s;">✦</div>
+        
+        <div class="floating-icon absolute top-20 left-10 opacity-10">
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none" stroke="#1B4D3E" stroke-width="1">
+                <path d="M50 20 C30 20 20 35 20 50 C20 70 35 85 50 85 C65 85 80 70 80 50 C80 35 70 20 50 20 Z M50 10 L50 20 M50 85 L50 95 M20 50 L10 50 M90 50 L80 50"/>
+                <path d="M50 30 Q65 30 65 50 Q65 70 50 70 Q35 70 35 50 Q35 30 50 30" fill="#1B4D3E" fill-opacity="0.1"/>
+            </svg>
+        </div>
+        
+        <div class="floating-icon-reverse absolute bottom-20 right-10 opacity-10">
+            <svg width="150" height="150" viewBox="0 0 100 100" fill="none" stroke="#D4AF37" stroke-width="1">
+                <path d="M20 50 Q50 20 80 50 Q50 80 20 50 Z"/>
+                <circle cx="50" cy="50" r="15" fill="#D4AF37" fill-opacity="0.1"/>
+                <path d="M50 20 L50 10 M50 90 L50 80 M20 50 L10 50 M90 50 L80 50"/>
+            </svg>
+        </div>
+
+        <div class="lantern absolute top-10 right-1/4 opacity-20">
+            <svg width="60" height="80" viewBox="0 0 60 80" fill="#D4AF37">
+                <rect x="20" y="5" width="20" height="5" rx="2"/>
+                <rect x="15" y="10" width="30" height="40" rx="5" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                <line x1="25" y1="10" x2="25" y2="50" stroke="#D4AF37" stroke-width="1"/>
+                <line x1="35" y1="10" x2="35" y2="50" stroke="#D4AF37" stroke-width="1"/>
+                <rect x="20" y="50" width="20" height="5" rx="2"/>
+                <line x1="30" y1="55" x2="30" y2="75" stroke="#D4AF37" stroke-width="2"/>
+                <circle cx="30" cy="75" r="3" fill="#D4AF37"/>
+            </svg>
+        </div>
+
+        <div class="lantern absolute bottom-32 left-10 opacity-15" style="animation-delay: 1s;">
+            <svg width="50" height="70" viewBox="0 0 60 80" fill="#1B4D3E">
+                <rect x="20" y="5" width="20" height="5" rx="2"/>
+                <rect x="15" y="10" width="30" height="40" rx="5" fill="none" stroke="#1B4D3E" stroke-width="2"/>
+                <line x1="25" y1="10" x2="25" y2="50" stroke="#1B4D3E" stroke-width="1"/>
+                <line x1="35" y1="10" x2="35" y2="50" stroke="#1B4D3E" stroke-width="1"/>
+                <rect x="20" y="50" width="20" height="5" rx="2"/>
+            </svg>
+        </div>
+
+        <!-- Medical Cross Symbol -->
+        <div class="floating-icon absolute bottom-40 left-1/4 opacity-5">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="#e74c3c">
+                <rect x="40" y="20" width="20" height="60" rx="5"/>
+                <rect x="20" y="40" width="60" height="20" rx="5"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 container mx-auto px-4 py-8 max-w-5xl">
+        
+        <!-- Header -->
+        <header class="text-center mb-12 relative">
+            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-32 bg-gradient-to-b from-yellow-200 to-transparent opacity-20 blur-3xl rounded-full"></div>
+            
+            <div class="flex justify-center items-center gap-4 mb-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg floating-icon">
+                    <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                    </svg>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold gradient-text arabic-font tracking-wide">رمضان</h1>
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-600 to-green-800 flex items-center justify-center shadow-lg floating-icon-reverse">
+                    <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Tanya Jawab Fiqih Ramadhan & Kesehatan</h2>
+            <p class="text-gray-600 italic mb-6">"Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya."</p>
+            <p class="text-sm text-yellow-700 font-semibold arabic-font">QS. Al-Baqarah: 286</p>
+            
+            <div class="flex items-center justify-center gap-4 mt-6">
+                <div class="h-px w-24 bg-gradient-to-r from-transparent to-yellow-600"></div>
+                <div class="text-yellow-600 text-2xl pulse-heart"></div>
+                <div class="h-px w-24 bg-gradient-to-l from-transparent to-yellow-600"></div>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="mb-8 relative max-w-2xl mx-auto">
+            <div class="relative group">
+                <input type="text" id="searchInput" placeholder="Cari pertanyaan seputar puasa dan kesehatan..." 
+                    class="w-full px-6 py-4 rounded-full border-2 border-yellow-400/30 bg-white/90 backdrop-blur-sm focus:outline-none focus:border-yellow-600 focus:ring-4 focus:ring-yellow-100 transition-all shadow-lg text-gray-700 pl-14">
+                <svg class="absolute left-5 top-1/2 transform -translate-y-1/2 w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <button id="clearSearch" class="absolute right-5 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-red-500 hidden">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10" id="categoryContainer">
+            <button class="category-btn active px-6 py-2 rounded-full border border-yellow-600/30 bg-white text-gray-700 font-medium transition-all hover:shadow-md" data-category="all">
+                Semua
+            </button>
+            <button class="category-btn px-6 py-2 rounded-full border border-yellow-600/30 bg-white text-gray-700 font-medium transition-all hover:shadow-md" data-category="hukum">
+                Hukum & Dasar
+            </button>
+            <button class="category-btn px-6 py-2 rounded-full border border-yellow-600/30 bg-white text-gray-700 font-medium transition-all hover:shadow-md" data-category="batal">
+                Pembatal Puasa
+            </button>
+            <button class="category-btn px-6 py-2 rounded-full border border-yellow-600/30 bg-white text-gray-700 font-medium transition-all hover:shadow-md" data-category="qadha">
+                Qadha & Fidyah
+            </button>
+            <button class="category-btn px-6 py-2 rounded-full border border-yellow-600/30 bg-white text-gray-700 font-medium transition-all hover:shadow-md" data-category="tarawih">
+                Tarawih & Ibadah
+            </button>
+            <button class="category-btn px-6 py-2 rounded-full border border-yellow-600/30 bg-white text-gray-700 font-medium transition-all hover:shadow-md" data-category="kesehatan">
+                Kesehatan & Obat
+            </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex justify-center gap-8 mb-8 text-sm text-gray-600">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                <span id="totalQuestions">32 Pertanyaan</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                <span>Dengan Dalil</span>
+            </div>
+        </div>
+
+        <!-- Content Container -->
+        <div id="contentContainer" class="space-y-4">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-12">
+            <div class="text-6xl mb-4">🔍</div>
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">Tidak ditemukan</h3>
+            <p class="text-gray-500">Coba kata kunci lain atau pilih kategori berbeda</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center pb-8">
+            <div class="glass-card rounded-2xl p-6 max-w-2xl mx-auto">
+                <div class="flex justify-center gap-6 mb-4 text-yellow-700">
+                    <svg class="w-8 h-8 floating-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <svg class="w-8 h-8 floating-icon-reverse" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                <p class="text-gray-600 text-sm">Semoga Allah memberikan kesehatan dan menerima amal ibadah kita</p>
+                <p class="text-yellow-700 font-semibold mt-2 arabic-font text-lg">جَزَاكُمُ اللَّهُ خَيْرًا</p>
+                <p class="text-xs text-gray-500 mt-4">Konsultasikan dengan dokter dan ulama untuk kondisi spesifik</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Database Pertanyaan dan Jawaban - 32 Total (12 original + 20 new health)
+        const faqData = [
+            // Original 12 Questions
+            {
+                id: 1,
+                category: 'hukum',
+                question: "Apa hukum puasa Ramadhan bagi Muslim yang sudah baligh dan berakal?",
+                answer: "Puasa Ramadhan merupakan fardhu 'ain (wajib bagi setiap individu) bagi setiap Muslim yang baligh, berakal, dan mampu melaksanakannya.",
+                dalil: {
+                    quran: {
+                        text: "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
+                        translation: "Hai orang-orang yang beriman! Diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-orang sebelum kamu agar kamu bertakwa.",
+                        surah: "QS. Al-Baqarah: 183"
+                    },
+                    hadits: {
+                        text: "بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ",
+                        translation: "Islam dibangun di atas lima perkara: syahadatain, mendirikan shalat, menunaikan zakat, puasa Ramadhan, dan haji.",
+                        source: "HR. Bukhari no. 8 & Muslim no. 16"
+                    }
+                },
+                ulama: "Para ulama sepakat (ijma') bahwa puasa Ramadhan adalah rukun Islam yang keempat dan wajib dilaksanakan setiap tahunnya."
+            },
+            {
+                id: 2,
+                category: 'batal',
+                question: "Apa saja hal-hal yang membatalkan puasa?",
+                answer: "Puasa batal jika sengaja melakukan: makan/minum, hubungan intim, mengeluarkan mani dengan sengaja, dan muntah dengan sengaja.",
+                dalil: {
+                    quran: {
+                        text: "وَكُلُوا وَاشْرَبُوا حَتَّى يَتَبَيَّنَ لَكُمُ الْخَيْطُ الأَبْيَضُ مِنَ الْخَيْطِ الأَسْوَدِ مِنَ الْفَجْرِ ثُمَّ أَتِمُّوا الصِّيَامَ إِلَى اللَّيْلِ",
+                        translation: "Dan makanlah dan minumlah hingga terang bagimu benang putih dari benang hitam, yaitu fajar. Kemudian sempurnakanlah puasa itu sampai (datang) malam.",
+                        surah: "QS. Al-Baqarah: 187"
+                    },
+                    hadits: {
+                        text: "الصِّيَامُ جُنَّةٌ فَلاَ يَرْفُثْ وَلاَ يَجْهَلْ وَإِنْ امْرُؤٌ قَاتَلَهُ أَوْ شَاتَمَهُ فَلْيَقُلْ إِنِّي صَائِمٌ",
+                        translation: "Puasa adalah perisai, maka janganlah berbuat fasiq dan jangan pula berbuat bodoh. Jika ada seseorang yang memeranginya atau mencacinya, hendaklah dia berkata: 'Sesungguhnya aku sedang berpuasa.'",
+                        source: "HR. Bukhari no. 1894"
+                    }
+                },
+                ulama: "Menurut mazhab Syafi'i, hal yang membatalkan puasa adalah: sesuatu yang masuk ke dalam rongga tubuh (makan/minum), sesuatu yang keluar dari rongga tubuh (muntah, mani), dan hubungan intim."
+            },
+            {
+                id: 3,
+                category: 'batal',
+                question: "Apakah lupa makan atau minum membatalkan puasa?",
+                answer: "Tidak, lupa makan atau minum tidak membatalkan puasa. Bahkan jika ingat saat sedang melakukannya, boleh dilanjutkan hingga selesai.",
+                dalil: {
+                    hadits: {
+                        text: "مَنْ نَسِيَ فَأَكَلَ أَوْ شَرِبَ فَلْيُتِمَّ صَوْمَهُ فَإِنَّمَا أَطْعَمَهُ اللَّهُ وَسَقَاهُ",
+                        translation: "Barangsiapa lupa lalu makan atau minum, hendaklah dia menyempurnakan puasanya, karena sesungguhnya Allah yang memberinya makan dan minum.",
+                        source: "HR. Bukhari no. 1933 & Muslim no. 1155"
+                    }
+                },
+                ulama: "Ini berdasarkan hadits shahih di atas. Ulama bersepakat bahwa lupa tidak membatalkan puasa karena tidak ada niat untuk membatalkan dan tidak ada dosa."
+            },
+            {
+                id: 4,
+                category: 'hukum',
+                question: "Siapa saja yang diperbolehkan untuk tidak berpuasa?",
+                answer: "Orang yang sakit, musafir (safar), wanita haid/nifas, wanita hamil/menyusui (jika khawatir), orang tua yang lemah (jika tidak mampu), dan orang gila.",
+                dalil: {
+                    quran: {
+                        text: "فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ ۗ وَعَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ طَعَامُ مِسْكِينٍ",
+                        translation: "Maka barangsiapa di antara kamu sakit atau dalam perjalanan, maka (wajiblah baginya berpuasa) sebanyak hari yang ditinggalkannya pada hari-hari yang lain. Dan wajib bagi orang-orang yang berat menjalankannya membayar fidyah.",
+                        surah: "QS. Al-Baqarah: 184"
+                    }
+                },
+                ulama: "Imam An-Nawawi dalam Al-Majmu' menyebutkan bahwa orang yang sakit dengan penyakit yang memungkinkan sembuh, wajib mengqadha. Sedangkan yang sakit parah yang tidak mungkin sembuh (seperti pikun pada lansia), wajib fidyah."
+            },
+            {
+                id: 5,
+                category: 'qadha',
+                question: "Bagaimana cara mengqadha puasa yang ditinggalkan karena sakit atau safar?",
+                answer: "Mengqadha puasa dilakukan di hari lain setelah Ramadhan selesai, jumlahnya sama dengan hari yang ditinggalkan, dan boleh dilakukan secara berurutan atau terpisah.",
+                dalil: {
+                    quran: {
+                        text: "فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ",
+                        translation: "Maka (wajiblah baginya berpuasa) sebanyak hari yang ditinggalkannya pada hari-hari yang lain.",
+                        surah: "QS. Al-Baqarah: 184"
+                    }
+                },
+                ulama: "Menurut mazhab Syafi'i dan Hanafi, qadha puasa lebih baik dilakukan segera setelah Ramadhan. Imam Ahmad berpendapat lebih utama mengqadha di bulan Syawwal setelah shalat Id."
+            },
+            {
+                id: 6,
+                category: 'tarawih',
+                question: "Apakah shalat Tarawih wajib atau sunnah?",
+                answer: "Shalat Tarawih adalah sunnah mu'akkadah (sunnah yang sangat dianjurkan) bagi laki-laki dan perempuan, dilaksanakan pada malam bulan Ramadhan.",
+                dalil: {
+                    hadits: {
+                        text: "مَنْ قَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+                        translation: "Barangsiapa yang shalat di malam Ramadhan karena iman dan mengharap pahala, maka diampuni dosa-dosanya yang telah lalu.",
+                        source: "HR. Bukhari no. 37 & Muslim no. 759"
+                    }
+                },
+                ulama: "Imam As-Syafi'i dan Imam Ahmad berpendapat Tarawih adalah sunnah mu'akkadah. Jumlah rakaat menurut pendapat yang kuat adalah 11 rakaat (8 Tarawih + 3 Witir) atau 20 rakaat sesuai amalan para sahabat."
+            },
+            {
+                id: 7,
+                category: 'hukum',
+                question: "Apakah niat puasa harus diucapkan?",
+                answer: "Niat puasa tidak harus diucapkan dengan lisan, cukup niat dalam hati. Namun niat harus ada di malam hari sebelum fajar (dari maghrib sampai terbit fajar).",
+                dalil: {
+                    hadits: {
+                        text: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+                        translation: "Sesungguhnya amal itu tergantung niatnya.",
+                        source: "HR. Bukhari no. 1 & Muslim no. 1907"
+                    }
+                },
+                ulama: "Ulama Hanafi dan Maliki berpendapat niat puasa Ramadhan cukup satu kali di awal bulan. Mazhab Syafi'i dan Hambali mensyaratkan niat setiap malam karena puasa Ramadhan terbagi per hari."
+            },
+            {
+                id: 8,
+                category: 'batal',
+                question: "Apakah berkumur atau membasuh hidung saat wudhu membatalkan puasa?",
+                answer: "Berkumur dan membasuh hidung (istinsyaq) dalam wudhu tidak membatalkan puasa asalkan tidak berlebihan (tidak sampai tertelan air).",
+                dalil: {
+                    hadits: {
+                        text: "وَالسِّوَاكُ لِلصَّائِمِ",
+                        translation: "Bersiwak bagi orang yang berpuasa.",
+                        source: "HR. Bukhari no. 182"
+                    }
+                },
+                ulama: "Dalam Fiqih Syafi'iyah, berkumur dan istinsyaq dibolehkan dalam wudhu asalkan tidak berlebihan. Jika sengaja menelan air wudhu, puasa batal."
+            },
+            {
+                id: 9,
+                category: 'hukum',
+                question: "Apakah puasa seseorang sah jika tidak shalat Subuh?",
+                answer: "Puasa tetap sah secara hukum fiqih, namun meninggalkan shalat wajib adalah dosa besar. Puasa yang diterima adalah puasa orang yang juga menunaikan kewajiban shalatnya.",
+                dalil: {
+                    quran: {
+                        text: "إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا",
+                        translation: "Sesungguhnya shalat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman.",
+                        surah: "QS. An-Nisa: 103"
+                    }
+                },
+                ulama: "Ibnu Utsaimin menjelaskan: Puasa tetap sah karena puasa dan shalat adalah dua ibadah yang terpisah. Namun meninggalkan shalat berarti berbuat maksiat, dan puasa orang yang berbuat maksiat tidak diterima sesuai makna takwa dalam QS. Al-Baqarah: 183."
+            },
+            {
+                id: 10,
+                category: 'qadha',
+                question: "Apakah wanita yang sedang haid atau nifas wajib mengqadha puasa?",
+                answer: "Ya, wanita yang meninggalkan puasa karena haid atau nifas wajib mengqadha puasanya di hari lain, namun tidak wajib mengqadha shalat.",
+                dalil: {
+                    hadits: {
+                        text: "أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: أَلاَ أُنَبِّئُكُمْ بِخَيْرِ عَمَلِكُمْ وَأَزْكَاهُ عِنْدَ مَلِيكِكُمْ وَأَرْفَعِهِ فِي دَرَجَاتِكُمْ وَخَيْرٌ لَكُمْ مِنْ إِعْطَاءِ الذَّهَبِ وَالْوَرِقِ وَخَيْرٌ لَكُمْ مِنْ أَنْ تَلْقَوْا عَدُوَّكُمْ فَتَضْرِبُوا أَعْنَاقَهُمْ وَيَضْرِبُوا أَعْنَاقَكُمْ؟ قَالُوا: بَلَى. قَالَ: ذِكْرُ اللَّهِ",
+                        translation: "Aku kabarkan kepadamu amal terbaik, paling suci di sisi Tuhanmu, paling tinggi derajatnya... adalah dzikir kepada Allah.",
+                        source: "HR. Tirmidzi no. 3377"
+                    }
+                },
+                ulama: "Para ulama sepakat bahwa wanita haid wajib mengqadha puasa berdasarkan ijma' sahabat. Aisyah RA berkata: 'Kami diperintahkan mengqadha puasa, namun tidak diperintahkan mengqadha shalat.' (HR. Bukhari & Muslim)"
+            },
+            {
+                id: 11,
+                category: 'tarawih',
+                question: "Bolehkah shalat Tarawih sendirian di rumah?",
+                answer: "Boleh, shalat Tarawih boleh dilakukan sendirian, berjamaah di rumah, atau berjamaah di masjid. Namun berjamaah di masjid lebih afdhal.",
+                dalil: {
+                    hadits: {
+                        text: "صَلاَةُ الْجَمَاعَةِ تَفْضُلُ صَلاَةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً",
+                        translation: "Shalat berjamaah lebih utama dari shalat sendirian dengan 27 derajat.",
+                        source: "HR. Bukhari no. 645 & Muslim no. 650"
+                    }
+                },
+                ulama: "Imam An-Nawawi menyebutkan bahwa Tarawih pada masa Rasulullah dilakukan berjamaah beberapa malam, kemudian dikhawatirkan diwajibkan sehingga ditinggalkan. Sunnahnya, Tarawih berjamaah di masjid lebih utama."
+            },
+            {
+                id: 12,
+                category: 'batal',
+                question: "Apakah mimpi basah (ihtilam) membatalkan puasa?",
+                answer: "Tidak, mimpi basah tidak membatalkan puasa karena terjadi tanpa sengaja dan di luar kemampuan manusia.",
+                dalil: {
+                    hadits: {
+                        text: "إِنَّ اللَّهَ تَجَاوَزَ عَنْ أُمَّتِي مَا حَدَّثَتْ بِهِ أَنْفُسَهَا مَا لَمْ تَعْمَلْ أَوْ تَتَكَلَّمْ",
+                        translation: "Sesungguhnya Allah telah memaafkan umatku terhadap apa yang dibisikkan oleh hatinya selama belum dilakukan atau diucapkan.",
+                        source: "HR. Bukhari no. 2528 & Muslim no. 127"
+                    }
+                },
+                ulama: "Mimpi basah adalah perkara yang tidak disengaja (ghalath). Dalam Fiqih, perkara yang terjadi tanpa sengaja tidak membatalkan puasa."
+            },
+
+            // 20 New Questions about Health & Medication
+            {
+                id: 13,
+                category: 'kesehatan',
+                question: "Apakah pasien diabetes yang membutuhkan insulin wajib berpuasa?",
+                answer: "Pasien diabetes tipe 1 yang bergantung pada insulin dan berisiko komplikasi berat (ketoasidosis) diperbolehkan tidak berpuasa dan wajib fidyah. Diabetes tipe 2 yang terkontrol dengan obat oral boleh berpuasa dengan monitoring ketat.",
+                dalil: {
+                    quran: {
+                        text: "يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ",
+                        translation: "Allah menghendaki kemudahan bagimu, dan tidak menghendaki kesukaran bagimu.",
+                        surah: "QS. Al-Baqarah: 185"
+                    },
+                    hadits: {
+                        text: "إِنَّ اللَّهَ يُحِبُّ أَنْ تُؤْتَى رُخَصُهُ كَمَا يُحِبُّ أَنْ تُؤْتَى عَزَائِمُهُ",
+                        translation: "Sesungguhnya Allah suka jika dilakukan keringanan-keringanan yang diberikan-Nya sebagaimana Dia suka jika dilakukan kewajiban-kewajiban yang tegas.",
+                        source: "HR. Ahmad no. 4261, dishahihkan Al-Albani"
+                    }
+                },
+                ulama: "Majelis Ulama Indonesia (MUI) dalam fatwa No. 4 Tahun 2020 menyatakan: Penderita diabetes dengan risiko hipoglikemia berat atau hiperglikemia berat diperbolehkan tidak berpuasa. Pasien harus konsultasi dengan dokter untuk menentukan kemampuan berpuasa."
+            },
+            {
+                id: 14,
+                category: 'kesehatan',
+                question: "Bagaimana hukum minum obat selama puasa Ramadhan?",
+                answer: "Minum obat melalui mulut (oral) membatalkan puasa. Namun jika obat tersebut sangat dibutuhkan untuk penyakit yang berbahaya jika ditinggalkan, maka tidak berpuasa menjadi keringanan (rukhsah) dan wajib mengqadha.",
+                dalil: {
+                    quran: {
+                        text: "فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ عَلَىٰ سَفَرٍ فَعِدَّةٌ مِّنْ أَيَّامٍ أُخَرَ",
+                        translation: "Maka barangsiapa di antara kamu sakit atau dalam perjalanan, maka (wajiblah baginya berpuasa) sebanyak hari yang ditinggalkannya pada hari-hari yang lain.",
+                        surah: "QS. Al-Baqarah: 184"
+                    }
+                },
+                ulama: "Menurut Imam An-Nawawi dalam Al-Majmu': Jika dokter Muslim yang ahli menyatakan bahwa berpuasa akan membahayakan atau memperburuk penyakit, maka tidak berpuasa menjadi wajib untuk menjaga jiwa. Ini berdasarkan kaidah: 'Darurat membolehkan yang terlarang.'"
+            },
+            {
+                id: 15,
+                category: 'kesehatan',
+                question: "Apakah suntik insulin membatalkan puasa?",
+                answer: "Suntik insulin dan suntik nutrisi lainnya yang masuk ke dalam pembuluh darah (intravena) atau otot (intramuskular) tidak membatalkan puasa menurut pendapat mayoritas ulama, karena tidak masuk melalui rongga tubuh (mulut, hidung).",
+                dalil: {
+                    hadits: {
+                        text: "الصِّيَامُ جُنَّةٌ فَلاَ يَرْفُثْ وَلاَ يَجْهَلْ",
+                        translation: "Puasa adalah perisai, maka janganlah berbuat fasiq dan jangan pula berbuat bodoh.",
+                        source: "HR. Bukhari no. 1894"
+                    }
+                },
+                ulama: "Dalam Fiqih Kontemporer, ulama seperti Syaikh Yusuf Al-Qaradawi dalam 'Fiqih As-Sunnah' menyatakan: Suntikan yang bukan untuk makan/minum (seperti obat, vaksin, insulin) tidak membatalkan puasa karena tidak melalui jalan makan/minum yang biasa."
+            },
+            {
+                id: 16,
+                category: 'kesehatan',
+                question: "Bagaimana dengan pasien yang menjalani kemoterapi (kemo)?",
+                answer: "Pasien kanker yang menjalani kemoterapi diperbolehkan tidak berpuasa selama perawatan aktif, karena kemo melemahkan sistem imun dan memerlukan hidrasi cukup. Setelah selesai kemo dan kondisi memungkinkan, wajib mengqadha.",
+                dalil: {
+                    quran: {
+                        text: "وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ",
+                        translation: "Dan Dia tidak menjadikan kesempitan atas kamu dalam agama.",
+                        surah: "QS. Al-Hajj: 78"
+                    }
+                },
+                ulama: "Fatwa Lajnah Daimah (Saudi Arabia) No. 18856: Orang yang sakit parah yang berharap sembuh wajib mengqadha puasa setelah sembuh. Jika penyakitnya tidak mungkin sembuh (terminal), maka wajib fidyah memberi makan orang miskin setiap hari."
+            },
+            {
+                id: 17,
+                category: 'kesehatan',
+                question: "Apakah pasien dengan penyakit ginjal kronis boleh berpuasa?",
+                answer: "Pasien ginjal kronis stadium awal yang tidak melakukan hemodialisis (cuci darah) boleh berpuasa dengan pantauan dokter. Pasien yang sudah rutin hemodialisis diperbolehkan tidak berpuasa dan wajib fidyah karena dianggap sakit parah yang tidak berharap sembuh total.",
+                dalil: {
+                    hadits: {
+                        text: "إِنَّ اللَّهَ يُحِبُّ أَنْ تُؤْتَى رُخَصُهُ",
+                        translation: "Sesungguhnya Allah suka jika dilakukan keringanan-keringanan yang diberikan-Nya.",
+                        source: "HR. Ahmad"
+                    }
+                },
+                ulama: "Ikatan Dokter Indonesia (IDI) dan MUI menyepakati: Pasien dengan Chronic Kidney Disease (CKD) stadium 4-5 yang memerlukan dialisis rutin diperbolehkan tidak berpuasa. Cairan yang masuk saat dialisis tidak dianggap membatalkan puasa karena darurat medis, namun puasa tetap dianggap batal dan wajib diganti (fidyah)."
+            },
+            {
+                id: 18,
+                category: 'kesehatan',
+                question: "Bagaimana hukum puasa bagi penderita hipertensi (tekanan darah tinggi)?",
+                answer: "Penderita hipertensi ringan-sedang yang terkontrol dengan obat boleh berpuasa dengan mengatur jadwal minum obat saat imsak dan berbuka. Hipertensi berat dengan risiko stroke disarankan tidak berpuasa.",
+                dalil: {
+                    quran: {
+                        text: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+                        translation: "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.",
+                        surah: "QS. Al-Baqarah: 286"
+                    }
+                },
+                ulama: "Menurut Syaikh Ibn Baz: Jika dokter ahli memastikan bahwa berpuasa akan membahayakan penderita hipertensi (misalnya risiko stroke, serangan jantung), maka ia diperbolehkan tidak berpuasa. Obat antihipertensi yang diminum saat sahur dan berbuka tidak membatalkan puasa."
+            },
+            {
+                id: 19,
+                category: 'kesehatan',
+                question: "Apakah menggunakan inhaler/asmatispray membatalkan puasa?",
+                answer: "Pendapat yang kuat dalam mazhab Syafi'i dan Hanafi: inhaler membatalkan puasa karena ada zat yang masuk ke rongga tubuh (paru-paru). Namun pendapat lain (Hanbali dan beberapa ulama kontemporer) mengatakan tidak batal karena bukan makan/minum dalam makna hakiki.",
+                dalil: {
+                    hadits: {
+                        text: "إِذَا أَكَلَ أَوْ شَرِبَ نَاسِيًا فَلْيُتِمَّ صَوْمَهُ",
+                        translation: "Jika dia makan atau minum karena lupa, hendaklah dia menyempurnakan puasanya.",
+                        source: "HR. Muslim"
+                    }
+                },
+                ulama: "MUI dalam Fatwa No. 10 Tahun 2021: Inhaler membatalkan puasa karena mengandung zat yang masuk ke dalam rongga tubuh (paru-paru) yang dihukumi seperti makan/minum. Namun penderita asma berat yang butuh inhaler darurat diperbolehkan menggunakannya dan mengqadha puasanya."
+            },
+            {
+                id: 20,
+                category: 'kesehatan',
+                question: "Bagaimana dengan pasien yang baru operasi besar?",
+                answer: "Pasien pasca operasi besar diperbolehkan tidak berpuasa selama masa pemulihan (recovery) sesuai anjuran dokter. Biasanya minimal 2-4 minggu pasca operasi. Setelah sembuh total, wajib mengqadha puasa yang ditinggalkan.",
+                dalil: {
+                    quran: {
+                        text: "وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ",
+                        translation: "Dan apabila aku sakit, Dialah yang menyembuhkan aku.",
+                        surah: "QS. Asy-Syu'ara: 80"
+                    }
+                },
+                ulama: "Imam As-Syafi'i dalam Al-Umm menyebutkan: Orang yang baru operasi dan masih dalam tahap penyembuhan luka termasuk kategori sakit yang diperbolehkan tidak berpuasa. Mereka wajib mengqadha setelah sembuh karena penyakitnya bersifat temporer (sementara)."
+            },
+            {
+                id: 21,
+                category: 'kesehatan',
+                question: "Apakah pasien dengan gangguan jiwa (gangguan mental) wajib berpuasa?",
+                answer: "Orang dengan gangguan jiwa berat (gila/majnun) yang tidak mengenal waktu dan tidak mampu mengendalikan diri tidak wajib berpuasa. Jika gangguan jiwa masih bisa mengendalikan diri dan mengerti konsep puasa, maka wajib berpuasa.",
+                dalil: {
+                    hadits: {
+                        text: "رُفِعَ الْقَلَمُ عَنْ ثَلَاثَةٍ: عَنْ النَّائِمِ حَتَّى يَسْتَيْقِظَ، وَعَنْ الصَّبِيِّ حَتَّى يَحْتَلِمَ، وَعَنْ الْمَجْنُونِ حَتَّى يَعْقِلَ",
+                        translation: "Pena (catatan amal) diangkat dari tiga orang: dari orang yang tidur sampai ia bangun, dari anak kecil sampai ia baligh, dan dari orang gila sampai ia sadar.",
+                        source: "HR. Abu Dawud no. 4403, hasan"
+                    }
+                },
+                ulama: "Menurut Imam Ibn Qudamah dalam Al-Mughni: Orang gila yang tidak mengerti sama sekali tidak wajib puasa dan tidak wajib mengqadha. Namun jika gangguan jiwa bersifat episodik (kadang sadar, kadang tidak), maka wajib puasa saat sadar dan mengqadha saat tidak sadar."
+            },
+            {
+                id: 22,
+                category: 'kesehatan',
+                question: "Bagaimana hukum puasa bagi wanita hamil dan menyusui?",
+                answer: "Wanita hamil dan menyusui diperbolehkan tidak berpuasa jika ada kekhawatiran bahaya bagi diri sendiri atau janin/bayi. Jika hanya merasa lelah tanpa bahaya, tetap wajib berpuasa. Yang tidak puasa wajib mengqadha (bukan fidyah).",
+                dalil: {
+                    quran: {
+                        text: "وَعَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ طَعَامُ مِسْكِينٍ",
+                        translation: "Dan wajib bagi orang-orang yang berat menjalankannya membayar fidyah.",
+                        surah: "QS. Al-Baqarah: 184"
+                    },
+                    hadits: {
+                        text: "إِنَّ اللَّهَ وَضَعَ عَنْ أُمَّتِي الْخَطَأَ وَالنِّسْيَانَ وَمَا اسْتُكْرِهُوا عَلَيْهِ",
+                        translation: "Sesungguhnya Allah menghapus kesalahan, lupa, dan apa yang dipaksa dari umatku.",
+                        source: "HR. Ibnu Majah no. 2045"
+                    }
+                },
+                ulama: "Imam As-Syafi'i dan Imam Ahmad: Wanita hamil/menyusui wajib mengqadha puasa yang ditinggalkan, tidak wajib fidyah. Imam Abu Hanifah: Jika khawatir pada janin, boleh tidak puasa dan wajib mengqadha. Fatwa MUI: Jika dokter menyatakan berpuasa membahayakan, boleh tidak puasa dan wajib mengqadha."
+            },
+            {
+                id: 23,
+                category: 'kesehatan',
+                question: "Apakah tes darah (pengambilan sampel darah) membatalkan puasa?",
+                answer: "Tes darah yang mengeluarkan sedikit darah (seperti cek gula darah, hemoglobin) tidak membatalkan puasa. Namun jika pengambilan darah dalam jumlah banyak (donor darah) yang menyebabkan lemas, lebih baik dihindari atau dilakukan setelah berbuka.",
+                dalil: {
+                    hadits: {
+                        text: "مَنْ نَزَعَ لِحْيَتَهُ وَهُوَ صَائِمٌ فَلْيَتَوَضَّأْ",
+                        translation: "Barangsiapa yang mencabut uban saat berpuasa, hendaklah ia berwudhu.",
+                        source: "HR. Abu Dawud"
+                    }
+                },
+                ulama: "Syaikh Ibn Utsaimin: Tes darah rutin tidak membatalkan puasa karena bukan makan/minum dan darah yang keluar sedikit. Namun donor darah yang banyak (450cc) membatalkan puasa menurut sebagian ulama karena dihukumi seperti cupping (hijamah) yang membatalkan puasa menurut hadits."
+            },
+            {
+                id: 24,
+                category: 'kesehatan',
+                question: "Bagaimana dengan pasien yang harus minum obat jam tertentu di siang hari?",
+                answer: "Jika obat tersebut vital (tidak bisa ditunda) dan minumnya harus di siang hari, maka tidak berpuasa menjadi keringanan. Jika obat bisa diganti jadwal (misalnya 3x sehari menjadi sahur, berbuka, malam), maka tetap wajib berpuasa.",
+                dalil: {
+                    quran: {
+                        text: "فَمَن كَانَ مِنكُم مَّرِيضًا",
+                        translation: "Maka barangsiapa di antara kamu sakit...",
+                        surah: "QS. Al-Baqarah: 184"
+                    }
+                },
+                ulama: "Majelis Ulama Indonesia: Untuk obat yang tidak bisa ditunda (antibiotik tertentu, obat jantung, anti epilepsi), pasien diperbolehkan tidak berpuasa dan wajib mengqadha. Untuk obat yang bisa diatur jadwalnya, sebaiknya diatur di waktu tidak puasa."
+            },
+            {
+                id: 25,
+                category: 'kesehatan',
+                question: "Apakah pasien thalasemia atau hemofilia wajib berpuasa?",
+                answer: "Pasien thalasemia mayor yang memerlukan transfusi darah rutin diperbolehkan tidak berpuasa. Thalasemia minor/intermedia boleh berpuasa jika kondisi memungkinkan. Pasien hemofilia boleh berpuasa dengan waspada perdarahan.",
+                dalil: {
+                    quran: {
+                        text: "يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ",
+                        translation: "Allah menghendaki kemudahan bagimu.",
+                        surah: "QS. Al-Baqarah: 185"
+                    }
+                },
+                ulama: "World Health Organization (WHO) dan MUI: Pasien dengan penyakit darah genetik yang memerlukan perawatan rutin diperbolehkan tidak berpuasa. Mereka wajib fidyah jika penyakitnya kronis permanen, atau mengqadha jika bersifat temporer."
+            },
+            {
+                id: 26,
+                category: 'kesehatan',
+                question: "Bagaimana hukum puasa bagi penderita maag (gastritis) atau GERD?",
+                answer: "Maag ringan-moderat boleh berpuasa dengan mengatur pola makan sahur (tidak pedas, tidak berminyak, makan pelan). Maag berat dengan risiko perdarahan atau ulkus aktif disarankan tidak berpuasa dulu sampai sembuh.",
+                dalil: {
+                    hadits: {
+                        text: "لَا ضَرَرَ وَلَا ضِرَارَ",
+                        translation: "Tidak boleh membahayakan diri sendiri dan tidak boleh membahayakan orang lain.",
+                        source: "HR. Ibnu Majah no. 2340, hasan"
+                    }
+                },
+                ulama: "Dalam Al-Fiqh Al-Islami wa Adillatuh: Penyakit lambung yang berpotensi berdarah atau menimbulkan komplikasi serius termasuk kategori 'sakit' yang diperbolehkan tidak berpuasa. Pasien harus konsultasi dengan dokter spesialis gastroenterologi."
+            },
+            {
+                id: 27,
+                category: 'kesehatan',
+                question: "Apakah suntik vaksin membatalkan puasa?",
+                answer: "Suntik vaksin (COVID-19, flu, hepatitis, dll) tidak membatalkan puasa karena bukan makan/minum dan tidak memberi nutrisi kepada tubuh. Vaksin masuk ke dalam kategori suntikan obat-obatan.",
+                dalil: {
+                    hadits: {
+                        text: "فَمَنْ كَانَ مِنْكُمْ مَرِيضًا أَوْ عَلَى سَفَرٍ فَعِدَّةٌ مِنْ أَيَّامٍ أُخَرَ",
+                        translation: "Barangsiapa di antara kamu sakit atau dalam perjalanan, maka (wajiblah baginya berpuasa) sebanyak hari yang ditinggalkannya pada hari-hari yang lain.",
+                        surah: "QS. Al-Baqarah: 184"
+                    }
+                },
+                ulama: "Fatwa MUI No. 14 Tahun 2021: Vaksinasi tidak membatalkan puasa karena vaksin bukan makanan/minuman dan tidak masuk melalui jalan makan/minum. Suntik vaksin diperbolehkan dilakukan siang hari Ramadhan."
+            },
+            {
+                id: 28,
+                category: 'kesehatan',
+                question: "Bagaimana dengan pasien yang harus melakukan pemeriksaan endoscopy atau kolonoscopy?",
+                answer: "Endoscopy atau kolonoscopy yang hanya melihat (diagnostik) tanpa memasukkan cairan tidak membatalkan puasa. Namun jika prosedur memasukkan cairan ke dalam tubuh atau diberi bius total yang mengharuskan minum, maka membatalkan puasa dan wajib mengqadha.",
+                dalil: {
+                    hadits: {
+                        text: "الصِّيَامُ جُنَّةٌ",
+                        translation: "Puasa adalah perisai.",
+                        source: "HR. Bukhari"
+                    }
+                },
+                ulama: "Menurut Fiqih Kontemporer: Endoscopy saluran cerna atas jika tidak memasukkan zat apa-apa ke dalam lambung, tidak membatalkan puasa. Namun jika ada kemungkinan memasukkan cairan atau obat bius yang memerlukan puasa 6 jam sebelumnya, maka puasa dianggap batal dan wajib diganti."
+            },
+            {
+                id: 29,
+                category: 'kesehatan',
+                question: "Apakah pasien dengan batu ginjal (nefrolitiasis) boleh berpuasa?",
+                answer: "Pasien batu ginjal kecil yang tidak menyebabkan sumbatan total dan nyeri ringan boleh berpuasa dengan syarat minum air minimal 2 liter saat sahur dan berbuka. Batu ginjal besar dengan hydronephrosis atau infeksi berat disarankan tidak berpuasa.",
+                dalil: {
+                    quran: {
+                        text: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+                        translation: "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.",
+                        surah: "QS. Al-Baqarah: 286"
+                    }
+                },
+                ulama: "Asosiasi Nefrologi Indonesia dan MUI: Pasien dengan batu ginjal yang menyebabkan gangguan fungsi ginjal akut atau infeksi berat (pyelonephritis) diperbolehkan tidak berpuasa sampai kondisi stabil. Puasa pada dehidrasi berisiko memperburuk batu ginjal."
+            },
+            {
+                id: 30,
+                category: 'kesehatan',
+                question: "Bagaimana hukum puasa bagi penderita HIV/AIDS?",
+                answer: "Pasien HIV/AIDS yang CD4-nya normal dan tidak ada infeksi oportunistik boleh berpuasa. Pasien AIDS dengan CD4 rendah, infeksi oportunistik aktif, atau sedang terapi intensif disarankan tidak berpuasa dan wajib fidyah.",
+                dalil: {
+                    quran: {
+                        text: "وَعَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ",
+                        translation: "Dan wajib bagi orang-orang yang berat menjalankannya membayar fidyah.",
+                        surah: "QS. Al-Baqarah: 184"
+                    }
+                },
+                ulama: "Fatwa Internasional Fiqh Academy (IIFA) No. 179: Orang dengan penyakit menular kronis yang memerlukan nutrisi teratur dan obat kontinu diperbolehkan tidak berpuasa. Mereka wajib fidyah jika tidak berharap sembuh, atau mengqadha jika berharap sembuh."
+            },
+            {
+                id: 31,
+                category: 'kesehatan',
+                question: "Apakah pasien dengan penyakit jantung (penyakit kardiovaskular) boleh berpuasa?",
+                answer: "Pasien jantung dengan fungsi baik (NYHA class I-II) boleh berpuasa dengan monitoring. Pasien dengan gagal jantung (NYHA class III-IV), riwayat serangan jantung akut (<6 bulan), atau aritmia berat disarankan tidak berpuasa.",
+                dalil: {
+                    quran: {
+                        text: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",
+                        translation: "Barangsiapa bertakwa kepada Allah, niscaya Dia akan memberinya jalan keluar dan memberinya rezeki dari arah yang tidak disangka-sangka.",
+                        surah: "QS. At-Talaq: 2-3"
+                    }
+                },
+                ulama: "Perhimpunan Dokter Spesialis Kardiovaskular Indonesia (PERKI) dan MUI: Pasien dengan riwayat MI (serangan jantung) dalam 6 bulan terakhir, gagal jantung dekompensata, atau stenosis katub berat diperbolehkan tidak berpuasa. Puasa pada kondisi ini bisa memicu iskemia miokard."
+            },
+            {
+                id: 32,
+                category: 'kesehatan',
+                question: "Bagaimana dengan pasien yang harus menelan kapsul endoscopy (kamera pil)?",
+                answer: "Menelan kapsul endoscopy membatalkan puasa karena benda asing (kapsul) masuk ke dalam rongga tubuh (saluran cerna) dan akan keluar melalui feses. Pasien harus mengqadha puasa hari tersebut.",
+                dalil: {
+                    quran: {
+                        text: "فَمَن كَانَ مِنكُم مَّرِيضًا",
+                        translation: "Maka barangsiapa di antara kamu sakit...",
+                        surah: "QS. Al-Baqarah: 184"
+                    }
+                },
+                ulama: "Ulama kontemporer bersepakat bahwa menelan benda asing yang masuk ke dalam lambung dan tidak keluar segera (seperti kapsul obat, kapsul endoscopy) membatalkan puasa. Ini berbeda dengan sisa makanan yang tertelan tanpa sengaja. Pasien wajib mengqadha hari tersebut setelah sembuh."
+            }
+        ];
+
+        // DOM Elements
+        const contentContainer = document.getElementById('contentContainer');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const noResults = document.getElementById('noResults');
+        const totalQuestionsEl = document.getElementById('totalQuestions');
+
+        let currentCategory = 'all';
+        let searchTerm = '';
+
+        // Update total questions count
+        totalQuestionsEl.textContent = `${faqData.length} Pertanyaan`;
+
+        function getCategoryLabel(category) {
+            const labels = {
+                'hukum': 'Hukum & Dasar',
+                'batal': 'Pembatal Puasa',
+                'qadha': 'Qadha & Fidyah',
+                'tarawih': 'Tarawih & Ibadah',
+                'kesehatan': 'Kesehatan & Obat'
+            };
+            return labels[category] || category;
+        }
+
+        function getCategoryBadgeClass(category) {
+            return `badge-${category}`;
+        }
+
+        function highlightText(text) {
+            if (!searchTerm) return text;
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        function renderFAQ() {
+            let filteredData = faqData;
+
+            if (currentCategory !== 'all') {
+                filteredData = filteredData.filter(item => item.category === currentCategory);
+            }
+
+            if (searchTerm) {
+                filteredData = filteredData.filter(item => 
+                    item.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    item.answer.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    (item.dalil.quran?.text.toLowerCase().includes(searchTerm.toLowerCase())) ||
+                    (item.dalil.hadits?.text.toLowerCase().includes(searchTerm.toLowerCase())) ||
+                    (item.dalil.quran?.translation.toLowerCase().includes(searchTerm.toLowerCase())) ||
+                    (item.dalil.hadits?.translation.toLowerCase().includes(searchTerm.toLowerCase()))
+                );
+            }
+
+            if (filteredData.length === 0) {
+                noResults.classList.remove('hidden');
+                contentContainer.innerHTML = '';
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            contentContainer.innerHTML = filteredData.map(item => `
+                <div class="glass-card rounded-2xl overflow-hidden mb-4" data-id="${item.id}">
+                    <button class="accordion-header w-full px-6 py-5 text-left flex items-start justify-between gap-4 hover:bg-yellow-50/50 transition-colors" onclick="toggleAccordion(${item.id})">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-green-600 to-green-800 text-white text-sm font-bold shadow-md">
+                                    ${item.id}
+                                </span>
+                                <span class="badge-category ${getCategoryBadgeClass(item.category)}">
+                                    ${getCategoryLabel(item.category)}
+                                </span>
+                                ${item.category === 'kesehatan' ? '<span class="text-red-500 animate-pulse"></span>' : ''}
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-800 mt-1 leading-relaxed pr-4">${highlightText(item.question)}</h3>
+                        </div>
+                        <div class="transform transition-transform duration-300 mt-1" id="icon-${item.id}">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </button>
+                    
+                    <div id="content-${item.id}" class="accordion-content">
+                        <div class="px-6 pb-6 border-t border-yellow-100">
+                            <div class="pt-4">
+                                <div class="bg-gradient-to-r from-green-50 to-yellow-50 rounded-xl p-5 mb-4 border-l-4 border-green-600">
+                                    <h4 class="font-bold text-green-800 mb-2 flex items-center gap-2">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                        </svg>
+                                        Jawaban
+                                    </h4>
+                                    <p class="text-gray-700 leading-relaxed">${highlightText(item.answer)}</p>
+                                </div>
+
+                                ${item.dalil.quran ? `
+                                <div class="mb-4 bg-white rounded-xl p-5 border border-yellow-200 shadow-sm">
+                                    <h4 class="font-bold text-yellow-800 mb-3 flex items-center gap-2">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+                                        </svg>
+                                        Dalil Al-Qur'an
+                                    </h4>
+                                    <div class="arabic-font text-2xl text-right text-gray-800 mb-3 leading-loose">${item.dalil.quran.text}</div>
+                                    <p class="text-sm text-gray-600 italic mb-1">"${item.dalil.quran.translation}"</p>
+                                    <p class="text-sm font-semibold text-green-700">${item.dalil.quran.surah}</p>
+                                </div>
+                                ` : ''}
+
+                                ${item.dalil.hadits ? `
+                                <div class="mb-4 bg-white rounded-xl p-5 border border-yellow-200 shadow-sm">
+                                    <h4 class="font-bold text-yellow-800 mb-3 flex items-center gap-2">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+                                        </svg>
+                                        Hadits
+                                    </h4>
+                                    <div class="arabic-font text-xl text-right text-gray-800 mb-3 leading-loose">${item.dalil.hadits.text}</div>
+                                    <p class="text-sm text-gray-600 italic mb-1">"${item.dalil.hadits.translation}"</p>
+                                    <p class="text-sm font-semibold text-green-700">${item.dalil.hadits.source}</p>
+                                </div>
+                                ` : ''}
+
+                                <div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-5 border-l-4 border-yellow-500">
+                                    <h4 class="font-bold text-yellow-800 mb-2 flex items-center gap-2">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                        </svg>
+                                        Pendapat Ulama & Referensi Medis
+                                    </h4>
+                                    <p class="text-gray-700 text-sm leading-relaxed">${item.ulama}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            const isActive = content.classList.contains('active');
+            
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('[id^="icon-"]').forEach(el => {
+                el.classList.remove('rotate-180');
+            });
+            
+            if (!isActive) {
+                content.classList.add('active');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+                renderFAQ();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            if (searchTerm) {
+                clearSearch.classList.remove('hidden');
+            } else {
+                clearSearch.classList.add('hidden');
+            }
+            renderFAQ();
+        });
+
+        clearSearch.addEventListener('click', () => {
+            searchInput.value = '';
+            searchTerm = '';
+            clearSearch.classList.add('hidden');
+            renderFAQ();
+        });
+
+        renderFAQ();
+    </script>
+</body>
+</html>
